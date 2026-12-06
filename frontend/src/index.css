@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(2, 6, 23, 0.72);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(560px, 72vh);
+  container-type: inline-size;
+}
+
+.nexus-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.nexus-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+}
+
+@container (width < 600px) {
+  .nexus-table,
+  .nexus-table thead,
+  .nexus-table tbody,
+  .nexus-table tr,
+  .nexus-table th,
+  .nexus-table td {
+    display: block;
+  }
+
+  .nexus-table thead {
+    display: none;
+  }
+
+  .nexus-table tbody tr {
+    margin-block-end: 0.75rem;
+    border: 1px solid rgb(51 65 85);
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+  }
+
+  .nexus-table td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+    color: rgb(148 163 184);
+  }
+}
